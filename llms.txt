@@ -1,0 +1,26 @@
+# @raiton/storage — agent summary
+
+Purpose: executable file and media storage for Raiton. Providers (memory, local, S3-compatible), buckets, objects, presigned URLs, multipart uploads, image variant plans, quotas, antivirus and lifecycle.
+
+Package: `@raiton/storage` (npm), ESM, TypeScript source published directly, Bun >= 1.4.0.
+
+Capabilities: `foundation`, `providers`, `presigned`, `multipart`, `images`, `quotas`, `antivirus`, `lifecycle`. All depend on `providers`, which depends on `foundation`.
+
+Core entry points:
+- `createStorageKernel(config, {adapter, secret?, scanner?, providers?, vault?})`
+- `MemoryStorageAdapter` for tests; `StorageAdapter` for generated ORM adapters.
+- `kernel.buckets`, `kernel.uploads`, `kernel.presigned`, `kernel.multipart`, `kernel.images`, `kernel.quotas`, `kernel.antivirus`, `kernel.lifecycle`, `kernel.health()`.
+
+Hard rules:
+- Tenant filters fail closed.
+- Objects become `available` only after a clean scan; infected uploads are quarantined.
+- Presigned tokens are HMAC-SHA256 signed and bounded by tenant/principal/operation/type/size/TTL.
+- Never log, persist or snapshot secrets.
+- Reference checks run before deletion unless `force` is true.
+- Image variants are deterministic plans; the module has no codec dependency.
+
+CLI: `raiton storage init|doctor|capabilities|bucket|upload|presign|lifecycle|generate`, `--json` for stable structured output.
+
+Key contracts: `STORAGE_HTTP_CONTRACTS`, `STORAGE_AGENT_TOOLS`, `STORAGE_STUDIO_RESOURCES`, `STORAGE_GRAPHQL_FIELDS`, `STORAGE_JOBS`, `STORAGE_EVENTS`, `STORAGE_ERRORS`, `CANONICAL_ENTITIES`.
+
+Docs: `README.md` (English), `README.fr.md` (French), `docs/errors.md`, `docs/security.md`, `docs/migration.md`, plus `.fr.md` variants.

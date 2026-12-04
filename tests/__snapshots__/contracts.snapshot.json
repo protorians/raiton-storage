@@ -1,0 +1,307 @@
+{
+  "http": {
+    "storage.bucket.declare": {
+      "method": "POST",
+      "path": "/storage/buckets"
+    },
+    "storage.bucket.list": {
+      "method": "GET",
+      "path": "/storage/buckets"
+    },
+    "storage.object.get": {
+      "method": "GET",
+      "path": "/storage/objects/get"
+    },
+    "storage.object.list": {
+      "method": "GET",
+      "path": "/storage/objects"
+    },
+    "storage.object.delete": {
+      "method": "POST",
+      "path": "/storage/objects/delete"
+    },
+    "storage.object.release": {
+      "method": "POST",
+      "path": "/storage/scan/release"
+    },
+    "storage.presign": {
+      "method": "POST",
+      "path": "/storage/presign"
+    },
+    "storage.presign.verify": {
+      "method": "GET",
+      "path": "/storage/presign/verify"
+    },
+    "storage.upload.complete": {
+      "method": "POST",
+      "path": "/storage/uploads/complete"
+    },
+    "storage.multipart.initiate": {
+      "method": "POST",
+      "path": "/storage/multipart"
+    },
+    "storage.multipart.part": {
+      "method": "POST",
+      "path": "/storage/multipart/parts"
+    },
+    "storage.multipart.complete": {
+      "method": "POST",
+      "path": "/storage/multipart/complete"
+    },
+    "storage.multipart.abort": {
+      "method": "POST",
+      "path": "/storage/multipart/abort"
+    },
+    "storage.variant": {
+      "method": "POST",
+      "path": "/storage/variants"
+    },
+    "storage.variant.list": {
+      "method": "GET",
+      "path": "/storage/variants"
+    },
+    "storage.quota.declare": {
+      "method": "POST",
+      "path": "/storage/quotas"
+    },
+    "storage.quota.metrics": {
+      "method": "GET",
+      "path": "/storage/quotas/usage"
+    },
+    "storage.scan": {
+      "method": "POST",
+      "path": "/storage/scan"
+    },
+    "storage.scan.list": {
+      "method": "GET",
+      "path": "/storage/scan"
+    },
+    "storage.lifecycle.declare": {
+      "method": "POST",
+      "path": "/storage/lifecycle"
+    },
+    "storage.lifecycle.run": {
+      "method": "POST",
+      "path": "/storage/lifecycle/run"
+    },
+    "storage.lifecycle.list": {
+      "method": "GET",
+      "path": "/storage/lifecycle"
+    },
+    "storage.health": {
+      "method": "GET",
+      "path": "/storage/health"
+    }
+  },
+  "cqrs": [
+    {
+      "name": "storage.bucket.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.bucket.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.health",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.lifecycle.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.lifecycle.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.lifecycle.run",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.multipart.abort",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.multipart.complete",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.multipart.initiate",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.multipart.part",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.object.delete",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.object.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.object.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.object.release",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.presign",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.presign.verify",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.quota.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.quota.metrics",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.scan",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.scan.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "storage.upload.complete",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.variant",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "storage.variant.list",
+      "kind": "query",
+      "version": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "storage.bucket.declared",
+      "version": 1
+    },
+    {
+      "name": "storage.installation.completed",
+      "version": 1
+    },
+    {
+      "name": "storage.lifecycle.executed",
+      "version": 1
+    },
+    {
+      "name": "storage.multipart.cleaned",
+      "version": 1
+    },
+    {
+      "name": "storage.multipart.completed",
+      "version": 1
+    },
+    {
+      "name": "storage.multipart.initiated",
+      "version": 1
+    },
+    {
+      "name": "storage.object.deleted",
+      "version": 1
+    },
+    {
+      "name": "storage.object.quarantined",
+      "version": 1
+    },
+    {
+      "name": "storage.presign.issued",
+      "version": 1
+    },
+    {
+      "name": "storage.quota.exceeded",
+      "version": 1
+    },
+    {
+      "name": "storage.scan.completed",
+      "version": 1
+    },
+    {
+      "name": "storage.started",
+      "version": 1
+    },
+    {
+      "name": "storage.upload.completed",
+      "version": 1
+    },
+    {
+      "name": "storage.variant.created",
+      "version": 1
+    }
+  ],
+  "agents": [
+    {
+      "name": "storage.put",
+      "scopes": [
+        "storage:write"
+      ]
+    },
+    {
+      "name": "storage.get",
+      "scopes": [
+        "storage:read"
+      ]
+    },
+    {
+      "name": "storage.list",
+      "scopes": [
+        "storage:read"
+      ]
+    },
+    {
+      "name": "storage.presign",
+      "scopes": [
+        "storage:presign"
+      ]
+    }
+  ],
+  "studio": [
+    "buckets",
+    "objects",
+    "uploads",
+    "variants",
+    "quotas",
+    "scans",
+    "lifecycle",
+    "health"
+  ]
+}
