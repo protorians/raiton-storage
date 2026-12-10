@@ -76,6 +76,16 @@ const signed = await kernel.presigned.issue({
 const health = await kernel.health()
 ```
 
+## Artifact Bridge
+
+The Bolt is consumed through the Raiton **Artifact Bridge**, the default integration path. Its `package.json` declares:
+
+```json
+"raiton": { "artifacts": "./source/artifacts.ts" }
+```
+
+The bridge discovers and mounts `StoragePlugin`, the CQRS handlers, events, HTTP contracts, `StorageMcpServer`, agent tools, Studio resources and job descriptors. Application code does not call `app.register(new StoragePlugin())` or wire a surface manually. The programmatic plugin stays available through `@raiton/storage/plugin` for integrations outside the bridge.
+
 ## Responsibilities
 
 | Concern | Owner |
