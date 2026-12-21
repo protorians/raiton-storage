@@ -5,7 +5,7 @@
 > Fournisseurs S3, R2, GCS et local, URLs présignées, upload multipart, variantes d'images, quotas, antivirus et cycle de vie.
 
 **Famille** : Application Services & DX  
-**Framework cible** : Raiton `6.20.1-beta.42`
+**Framework cible** : Raiton `6.22.0-beta.48`
 
 ## Objectif
 
