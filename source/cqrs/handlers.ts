@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {StorageRuntime} from "../kernel.ts"
 import type {
   BucketAccess,
@@ -32,6 +33,7 @@ function bytes(value: string): Uint8Array {
 
 // Buckets --------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.DeclareBucketCommand)
 export class DeclareBucketHandler {
   async handle(message: any) {
@@ -48,6 +50,7 @@ export class DeclareBucketHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListBucketsQuery)
 export class ListBucketsHandler {
   async handle(message: any) {
@@ -61,6 +64,7 @@ export class ListBucketsHandler {
 
 // Objects --------------------------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.GetObjectQuery)
 export class GetObjectHandler {
   async handle(message: any) {
@@ -75,6 +79,7 @@ export class GetObjectHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListObjectsQuery)
 export class ListObjectsHandler {
   async handle(message: any) {
@@ -89,6 +94,7 @@ export class ListObjectsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteObjectCommand)
 export class DeleteObjectHandler {
   async handle(message: any) {
@@ -104,6 +110,7 @@ export class DeleteObjectHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReleaseObjectCommand)
 export class ReleaseObjectHandler {
   async handle(message: any) {
@@ -120,6 +127,7 @@ export class ReleaseObjectHandler {
 
 // Presigned ------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.PresignCommand)
 export class PresignHandler {
   async handle(message: any) {
@@ -137,6 +145,7 @@ export class PresignHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.VerifyPresignQuery)
 export class VerifyPresignHandler {
   async handle(message: any) {
@@ -152,6 +161,7 @@ export class VerifyPresignHandler {
 
 // Uploads --------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CompleteUploadCommand)
 export class CompleteUploadHandler {
   async handle(message: any) {
@@ -171,6 +181,7 @@ export class CompleteUploadHandler {
 
 // Multipart ------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.InitiateMultipartCommand)
 export class InitiateMultipartHandler {
   async handle(message: any) {
@@ -187,6 +198,7 @@ export class InitiateMultipartHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UploadPartCommand)
 export class UploadPartHandler {
   async handle(message: any) {
@@ -200,6 +212,7 @@ export class UploadPartHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CompleteMultipartCommand)
 export class CompleteMultipartHandler {
   async handle(message: any) {
@@ -212,6 +225,7 @@ export class CompleteMultipartHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AbortMultipartCommand)
 export class AbortMultipartHandler {
   async handle(message: any) {
@@ -225,6 +239,7 @@ export class AbortMultipartHandler {
 
 // Variants -------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CreateVariantCommand)
 export class CreateVariantHandler {
   async handle(message: any) {
@@ -239,6 +254,7 @@ export class CreateVariantHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListVariantsQuery)
 export class ListVariantsHandler {
   async handle(message: any) {
@@ -253,6 +269,7 @@ export class ListVariantsHandler {
 
 // Quotas ---------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.DeclareQuotaCommand)
 export class DeclareQuotaHandler {
   async handle(message: any) {
@@ -271,6 +288,7 @@ export class DeclareQuotaHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.QuotaMetricsQuery)
 export class QuotaMetricsHandler {
   async handle(message: any) {
@@ -280,6 +298,7 @@ export class QuotaMetricsHandler {
 
 // Antivirus ------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.ScanCommand)
 export class ScanHandler {
   async handle(message: any) {
@@ -293,6 +312,7 @@ export class ScanHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListScansQuery)
 export class ListScansHandler {
   async handle(message: any) {
@@ -307,6 +327,7 @@ export class ListScansHandler {
 
 // Lifecycle ------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.DeclareLifecycleCommand)
 export class DeclareLifecycleHandler {
   async handle(message: any) {
@@ -326,6 +347,7 @@ export class DeclareLifecycleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RunLifecycleCommand)
 export class RunLifecycleHandler {
   async handle(message: any) {
@@ -338,6 +360,7 @@ export class RunLifecycleHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListLifecycleQuery)
 export class ListLifecycleHandler {
   async handle(message: any) {
@@ -351,6 +374,7 @@ export class ListLifecycleHandler {
 
 // Health ---------------------------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.StorageHealthQuery)
 export class StorageHealthHandler {
   async handle() {

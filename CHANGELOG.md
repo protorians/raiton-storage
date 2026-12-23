@@ -2,6 +2,17 @@
 
 All notable changes to `@raiton/storage` are documented here. The format follows Keep a Changelog and the package uses Semantic Versioning.
 
+## 0.1.0-beta.3 — 2026-12-23
+
+### Added
+
+- Decorated mountable artifacts (controllers, CQRS handlers, GraphQL resolvers, MCP servers, schedulers and queue processors) with `@Hookable()` so host applications can observe them with `@HookFor` hooks, plus `tests/hookable.test.ts`.
+
+### Changed
+
+- Raised the Raiton target framework range to `6.23.2-beta.51` across the manifest, configuration and documentation.
+- Aligned bilingual documentation with English as the default version.
+
 ## [0.1.0-beta.2] — 2026-12-21
 
 ### Changed

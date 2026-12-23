@@ -65,7 +65,7 @@ export abstract class StorageDomainCommand extends RaitonCommand {
 export default class StorageCommand extends StorageDomainCommand {
   readonly name = "storage"
   readonly description = "Stockage de fichiers et médias (@raiton/storage)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.3"
 
   register(): void {
     const storage = this.storageParent

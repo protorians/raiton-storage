@@ -1,4 +1,4 @@
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {StorageRuntime} from "../kernel.ts"
 import type {PresignOperation} from "../types.ts"
 
@@ -17,9 +17,10 @@ function bytes(value: string): Uint8Array {
  * handlers as HTTP, CLI and Studio: authorization, tenant resolution and
  * rate limiting are not reimplemented here.
  */
+@Hookable()
 @McpServer({
   name: "storage",
-  version: "0.1.0",
+  version: "0.1.0-beta.3",
   path: "/__raiton/mcp/storage",
   description: "Stockage exécutable : fournisseurs, objets, presigned, multipart, images, quotas, antivirus et cycle de vie.",
   exposeDestructive: true,
